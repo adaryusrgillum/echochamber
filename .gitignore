@@ -1,0 +1,45 @@
+# Generated files
+/target
+/Cargo.lock
+
+# Data and databases
+/data
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Environment and secrets
+.env
+.env.local
+*.key
+*.pem
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+/test-output/
+/coverage/
+
+# Build artifacts
+/dist
+/build
+/out
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+/tmp
+/temp
+*.tmp

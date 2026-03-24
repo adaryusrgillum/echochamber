@@ -1,0 +1,91 @@
+# ECHOCHAMBER Example Configuration
+# Copy this file to echochamber.toml and customize
+
+[data]
+# Where to store the local database and vector data
+path = "./data"
+
+[llm]
+# LLM provider: "ollama" (recommended for local) or "local-ai"
+provider = "ollama"
+
+# Model to use (must be pulled in Ollama first)
+model = "llama2"
+
+# Ollama server URL
+url = "http://localhost:11434"
+
+# Alternative: OpenAI-compatible endpoint
+# provider = "openai-compatible"
+# url = "http://localhost:8080/v1"
+# api_key = "your-key-here"
+
+[vector]
+# Vector storage backend
+# Options: "local" (in-memory), "qdrant", "milvus"
+provider = "local"
+
+# Embedding dimension (match your model)
+dimension = 768
+
+# Qdrant configuration (when provider = "qdrant")
+# [vector.qdrant]
+# url = "http://localhost:6333"
+# api_key = "optional-api-key"
+# collection = "echochamber"
+
+[ingestion]
+# Default file patterns to include
+include = ["*.rs", "*.py", "*.js", "*.ts", "*.go", "*.md", "*.txt"]
+
+# Patterns to exclude
+exclude = [
+    "node_modules/**",
+    "target/**",
+    ".git/**",
+    "*.test.js",
+    "*_test.go",
+]
+
+# Maximum file size to process (in bytes)
+max_file_size = 1048576  # 1MB
+
+[personality]
+# How much history to include in responses
+context_window = 5
+
+# Minimum confidence for pattern matching
+min_confidence = 0.7
+
+[sync]
+# Enable encrypted cloud sync (optional)
+enabled = false
+
+# Encryption key path (will be generated if not exists)
+key_path = "~/.echochamber/sync.key"
+
+# Sync provider
+# Options: "s3", "gdrive", "dropbox", "webdav"
+# provider = "s3"
+
+# [sync.s3]
+# bucket = "my-echochamber-backup"
+# region = "us-east-1"
+# prefix = "echochamber/"
+
+[proxy]
+# Default port for proxy mode
+port = 3000
+
+# Inject personality context into all requests
+inject_context = true
+
+# Log intercepted requests
+log_requests = false
+
+[logging]
+# Log level: "error", "warn", "info", "debug", "trace"
+level = "info"
+
+# Log to file
+file = "~/.echochamber/echochamber.log"

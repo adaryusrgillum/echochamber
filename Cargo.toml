@@ -1,0 +1,105 @@
+[package]
+name = "echochamber"
+version = "0.1.0"
+edition = "2021"
+authors = ["ECHOCHAMBER Team"]
+description = "Personal AI Twin - Learn your style, answer in your voice"
+license = "MIT"
+repository = "https://github.com/echochamber/echochamber"
+rust-version = "1.75"
+keywords = ["ai", "llm", "productivity", "knowledge-management", "privacy"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "echochamber"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full", "rt-multi-thread"] }
+tokio-util = "0.7"
+futures = "0.3"
+
+# CLI
+clap = { version = "4.4", features = ["derive", "env", "cargo"] }
+indicatif = "0.17"
+console = "0.15"
+dialoguer = "0.11"
+colored = "2.1"
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio", "sqlite", "migrate", "uuid", "chrono", "json"] }
+
+# Vector search
+qdrant-client = { version = "1.7", optional = true }
+
+# Local LLM
+ollama-rs = { version = "0.1", optional = true }
+reqwest = { version = "0.11", features = ["json", "stream"] }
+
+# HTTP proxy
+axum = "0.7"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+hyper = { version = "1.0", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# File parsing
+tree-sitter = { version = "0.20", optional = true }
+tree-sitter-rust = { version = "0.20", optional = true }
+tree-sitter-python = { version = "0.20", optional = true }
+tree-sitter-javascript = { version = "0.20", optional = true }
+tree-sitter-go = { version = "0.20", optional = true }
+
+# Markdown/document parsing
+pulldown-cmark = "0.9"
+comrak = "0.21"
+
+# PDF parsing
+lopdf = { version = "0.32", optional = true }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.6", features = ["v4", "serde"] }
+walkdir = "2.4"
+glob = "0.3"
+regex = "1.10"
+rand = "0.8"
+sha2 = "0.10"
+base64 = "0.21"
+dirs = "5.0"
+
+# Graph operations
+petgraph = "0.6"
+
+# Encryption (optional cloud sync)
+aes-gcm = { version = "0.10", optional = true }
+ring = { version = "0.17", optional = true }
+
+[features]
+default = []
+full = ["ollama-backend", "qdrant-backend", "ast-parsing", "pdf-support", "encrypted-sync"]
+ollama-backend = ["ollama-rs"]
+qdrant-backend = ["qdrant-client"]
+ast-parsing = ["tree-sitter", "tree-sitter-rust", "tree-sitter-python", "tree-sitter-javascript", "tree-sitter-go"]
+pdf-support = ["lopdf"]
+encrypted-sync = ["aes-gcm", "ring"]
+
+[dev-dependencies]
+tempfile = "3.9"
+mockall = "0.12"
+criterion = { version = "0.5", features = ["async_tokio"] }
+
+# Removing bench temporarily
